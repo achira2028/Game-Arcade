@@ -1398,6 +1398,30 @@ body {
   background: transparent;
 }
 
+  .uno-played-card-pop {
+  position: fixed;
+  top: 34%;
+  left: 50%;
+  width: 120px;
+  height: auto;
+  border-radius: 12px;
+  transform: translate(-50%, -20%) scale(0.75) rotate(-6deg);
+  opacity: 0;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.uno-played-card-pop.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.05) rotate(0deg);
+}
+
+.uno-played-card-pop.is-fade-out {
+  opacity: 0;
+  transform: translate(-50%, -62%) scale(0.92) rotate(5deg);
+}
 .wild-color-btn.cyan   { color: #22e0ff; }
 .wild-color-btn.pink   { color: #ff5f81; }
 .wild-color-btn.violet { color: #b18cff; }

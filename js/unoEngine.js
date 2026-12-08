@@ -102,4 +102,37 @@ const UnoEngine = (() => {
     drawCardsFromDeck,
     chooseAiMove
   };
+
+  const UNO_CARD_IMAGES = {
+  skip: 'assets/uno/skip-red.png',
+  reverse: 'assets/uno/reverse-blue.png',
+  draw2: 'assets/uno/draw2-green.png',
+  wild4: 'assets/uno/wild4-dark.png'
+};
+
+function showPlayedActionCard(actionType) {
+  const imgSrc = UNO_CARD_IMAGES[actionType];
+  if (!imgSrc) return;
+
+  const arena =
+    document.querySelector('#uno-arena, .uno-board, .uno-container, [data-game="uno"]') ||
+    document.body;
+
+  const cardEl = document.createElement('img');
+  cardEl.src = imgSrc;
+  cardEl.alt = actionType;
+  cardEl.className = 'uno-played-card-pop';
+
+  arena.appendChild(cardEl);
+
+  requestAnimationFrame(() => {
+    cardEl.classList.add('is-visible');
+  });
+
+  setTimeout(() => {
+    cardEl.classList.remove('is-visible');
+    cardEl.classList.add('is-fade-out');
+    setTimeout(() => cardEl.remove(), 260);
+  }, 950);
+}
 })();
